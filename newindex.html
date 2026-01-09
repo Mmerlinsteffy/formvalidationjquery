@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <script src="node_modules/jquery/dist/jquery.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+         <i class="fa-solid fa-location-dot"></i>
+        </div>
+        <h2>Order/delivery Tracking</h2>
+            <p id="thrww">Trace your order</p>
+        <form method="post">
+            <h3>Personal Information</h3>
+            <div class="parent">
+                 <div class="form-row">
+                <label for="name">Name <span>*</span></label>
+                </div>
+                 <div class="form-row"><input type="text" name="name" id="name"></div>
+            <div class="form-row">
+                <label for="email">Email <span>*</span></label></div>
+                <div class="form-row">
+                <input type="text" name="email" id="email">
+            </div>
+            <div class="form-row">
+                <label for="mob">Contact Number <span>*</span></label>
+                </div>
+                <div class="form-row">
+                <input type="tel" name="mob" id="mob">
+                <br>
+                <small>As per your order</small>
+            </div>
+            </div>
+                <h3>Order Information</h3>
+                <div class="parent2">
+                <div class="form-row">
+                <label for="order">Order ID <span>*</span></label>
+                </div>
+                 <div class="form-row"><input type="text" name="order" id="order"></div>
+                
+                <div class="form-row">
+                <label for="delivery">Delivery Destination <span>*</span></label></div>
+                 <div class="form-row">
+                <input type="text" name="delivery" id="delivery"><label >Street Address</label>
+            </div>
+         
+            <div class="form-row"></div>
+        <div class="form-row">
+            <input type="text" id="add"><label>Address Line 2</label>
+        </div>
+           <div class="form-row"></div>
+<div class="form-row ">
+        <div class="two-column">
+            <div class="think"> <input type="text" id="city"><label>City</label></div>
+           <div class="think"><input type="text" id="state"><label>State/Region/Province</label></div>
+           
+
+        <div class="think">
+            <input type="text" id="pin" ><label>Postal / Zip Code</label></div>
+            <div class="think">
+           <select id="country">
+    <option value=""></option>
+    <option value="India">India</option>
+    <option value="Nepal">Nepal</option>
+    <option value="Canada">Canada</option>
+</select><label >Country</label>
+        </div>
+        </div>
+</div>
+    <div class="form-row">
+            <label>When did you place your order? <span>*</span></label>
+        </div>
+               <div class="form-row">
+                <input type="date" id="date"><br>
+               <label >dd-MM-yyyy</label>
+        </div>
+</div>
+        <button type="submit">Submit</button>
+          
+        </form>
+            </div>
+            <script>
+  $(document).ready(() => {
+  $("form").submit(function(e) {
+    e.preventDefault(); 
+    $(".error, .success").remove(); 
+
+    let result = true;
+
+    const name = $("#name").val();
+    const namePattern = /^[A-Za-z]+$/;
+    if (!name.match(namePattern)) {
+      $("#name").after("<p class='error'>Only alphabets can be entered</p>");
+      result = false;
+    }
+
+    const email = $("#email").val();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!email.match(emailPattern)) {
+      $("#email").after("<p class='error'>Incorrect Email format</p>");
+      result = false;
+    }
+
+    const mobile = $("#mob").val();
+    const phonePattern = /^[0-9]{10}$/;
+    if (!mobile.match(phonePattern)) {
+      $("#mob").after("<p class='error'>Phone number should be 10 digit</p>");
+      result = false;
+    }
+
+    const order = $("#order").val();
+    if (order === "") {
+      $("#order").after("<p class='error'>Please fill this required</p>");
+      result = false;
+    }
+
+    const country = $("#country").val();
+    if (country === "") {
+      $("#country").after("<p class='error'>Please select a country</p>");
+      result = false;
+    }
+
+    const delivery = $("#delivery").val();
+    if (delivery === "") {
+      $("#delivery").after("<p class='error'>Important Fill the detail</p>");
+      result = false;
+    }
+
+    const add = $("#add").val();
+    if (add === "") {
+      $("#add").after("<p class='error'>Please fill the content</p>");
+      result = false;
+    }
+
+    const pin = $("#pin").val();
+    const pinpattern = /^[0-9]{6}$/;
+    if (!pin.match(pinpattern)) {
+      $("#pin").after("<p class='error'>PIN must be exactly 6 digits</p>");
+      result = false;
+    }
+    const city = $("#city").val();
+    if (city=== "") {
+      $("#city").after("<p class='error'>Enter a valid city name</p>");
+      result = false;
+    }
+
+    const state= $("#state").val();
+    if (state=== "") {
+      $("#state").after("<p class='error'>Please fill the content</p>");
+      result = false;
+    }
+
+    if (result==true) {
+      $("button").after("<p class='success'>👉 Form submitted successfully</p>");
+    }
+  });
+});
+
+</script>
+</body>
+</html>
